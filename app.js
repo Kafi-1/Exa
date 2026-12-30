@@ -99,6 +99,7 @@
     if (!shots.length || !lightbox || !lightboxImage) return;
     activeShot = (index + shots.length) % shots.length;
     const card = shots[activeShot];
+    if (card.classList.contains("missing-asset")) { showToast("Screenshot image has not been uploaded yet."); return; }
     lightboxImage.src = card.dataset.shot;
     lightboxCaption.textContent = card.dataset.caption || "";
     lightbox.classList.add("open");
