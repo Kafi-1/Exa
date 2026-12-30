@@ -1,598 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#08080c" />
-  <title>EXA TV — Entertainment Without Limits (v4.4.0)</title>
-  <meta name="description" content="Exa TV is a premium IPTV & streaming platform offering 1000+ live channels, latest movies, web series, and live sports in HD." />
-
-  <!-- Open Graph Meta Tags (For WhatsApp / Telegram / Facebook Preview) -->
-  <meta property="og:title" content="EXA TV — Entertainment Without Limits" />
-  <meta property="og:description" content="Stream 1,000+ Live TV channels, Live Sports, Movies, and Web Series with Multi-Server Backup & Low Latency." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://exatv.vercel.app/" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Discover EXA TV — live television, sports, movies and entertainment across Android phones, tablets, Android TV and the web.">
+  <meta property="og:title" content="EXA TV — Your entertainment, one place">
+  <meta property="og:description" content="Explore EXA TV features, preview the interface and choose your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kafi-1.github.io/Exa/">
+  <title>EXA TV — Your entertainment, one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Top Scroll Progress Indicator -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Ambient Mesh Glow -->
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
-
-  <!-- ==================== FLOATING PILL NAVBAR ==================== -->
-  <header class="navbar-wrap" id="navbarWrap">
-    <nav class="navbar container" aria-label="Primary Navigation">
-      <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-        </span>
-        <span class="brand-text">EXA <span>TV</span></span>
+  <div class="progress" id="scrollProgress"></div>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="EXA TV home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg></span>
+        <span>EXA<span class="brand-light">TV</span></span>
       </a>
-
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#content">Channels</a></li>
-        <li><a href="#promo">Promo</a></li>
-        <li><a href="#screenshots">Screenshots</a></li>
-        <li><a href="#download">Install</a></li>
-      </ul>
-
+      <div class="nav-links" id="desktopNav">
+        <a href="#features">Features</a><a href="#library">Explore</a><a href="#screenshots">Preview</a><a href="#install">Get started</a><a href="#faq">FAQ</a>
+      </div>
       <div class="nav-actions">
-        <a href="https://exatv.vercel.app/" target="_blank" rel="noopener" class="btn-ghost-sm">Web App</a>
-        <a href="#download" class="btn-primary-sm">Get APK</a>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+        <a class="nav-web" href="https://exatv.vercel.app/" target="_blank" rel="noopener">Open web app <span aria-hidden="true">↗</span></a>
+        <a class="button button-small button-primary" href="#install">Get EXA TV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
       </div>
     </nav>
   </header>
 
-  <!-- Mobile Fullscreen Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <span class="brand-text">EXA <span>TV</span></span>
-      <button class="drawer-close" id="drawerClose" aria-label="Close Menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <ul class="drawer-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#content">Channel Library</a></li>
-      <li><a href="#promo">Promo Video</a></li>
-      <li><a href="#screenshots">Screenshots</a></li>
-      <li><a href="#download">Install Guide</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="drawer-actions">
-      <a href="#download" class="btn-primary">Download APK v4.4.0</a>
-      <a href="https://exatv.vercel.app/" target="_blank" rel="noopener" class="btn-glass">Launch Web Player</a>
-    </div>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg></span><span>EXA<span class="brand-light">TV</span></span></a><button id="menuClose" class="icon-button" aria-label="Close menu">✕</button></div>
+    <div class="mobile-menu-links"><a href="#features">Features</a><a href="#library">Explore categories</a><a href="#screenshots">App preview</a><a href="#install">Installation guide</a><a href="#faq">FAQ</a></div>
+    <a class="button button-primary mobile-menu-cta" href="#install">Get EXA TV <span>↓</span></a>
+    <a class="mobile-web-link" href="https://exatv.vercel.app/" target="_blank" rel="noopener">Open web app ↗</a>
   </div>
+  <div class="menu-scrim" id="menuScrim"></div>
 
-  <main>
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero container">
-      <div class="hero-left" data-reveal>
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span>Release v4.4.0 &bull; English &amp; বাংলা UI</span>
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ENTERTAINMENT, REIMAGINED</div>
+        <h1>Your screen.<br><span class="gradient-text">Your entertainment.</span></h1>
+        <p class="hero-description">A single place to explore live television, sports, movies and more. Enjoy the EXA TV experience on the screen that works for you.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg> Explore installation</a>
+          <a class="button button-secondary" href="https://exatv.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/></svg> Open web app</a>
         </div>
-
-        <h1 class="hero-title">
-          Entertainment <br />
-          <span class="text-gradient">Without Limits.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Stream 1,000+ Live TV channels, Live Sports, Blockbuster Movies, and Web Series in crystal-clear HD. Engineered with multi-server failover, Picture-in-Picture, and Low Latency mode.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#download" class="btn-primary">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a3 3 0 003 3h10a3 3 0 003-3v-2m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            Download EXA TV
-          </a>
-          <a href="https://exatv.vercel.app/" target="_blank" rel="noopener" class="btn-glass">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            Open Web Player
-          </a>
-        </div>
-
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong><span class="counter" data-target="1000">0</span>+</strong>
-            <span>Live Channels</span>
-          </div>
-          <div class="divider"></div>
-          <div class="metric">
-            <strong><span class="counter" data-target="3">0</span>x</strong>
-            <span>Backup Servers</span>
-          </div>
-          <div class="divider"></div>
-          <div class="metric">
-            <strong>HD / Auto</strong>
-            <span>Adaptive Bitrate</span>
-          </div>
-        </div>
+        <div class="platform-line"><span>MADE FOR</span><i></i> Android phone <i></i> Tablet <i></i> Android TV <i></i> Web</div>
       </div>
-
-      <!-- Hero Visual Device Stage -->
-      <div class="hero-right" data-reveal data-delay="120">
-        <div class="device-stage">
-          <div class="device-frame">
-            <img src="assets/hero-preview.png" alt="EXA TV Interface Preview" onerror="handleImgFallback(this, 'EXA TV App Preview - assets/hero-preview.png')" />
-            <div class="live-badge">
-              <span class="eq-bars" aria-hidden="true">
-                <i></i><i></i><i></i>
-              </span>
-              LIVE STREAMING
-            </div>
+      <div class="hero-art" aria-label="EXA TV application preview">
+        <div class="art-glow"></div>
+        <div class="preview-window">
+          <div class="preview-top"><span class="preview-logo"><b>EXA</b> TV</span><span class="preview-live"><i></i> LIVE</span></div>
+          <div class="preview-feature">
+            <div class="preview-feature-content"><span class="preview-kicker">FEATURED ENTERTAINMENT</span><strong>Watch what<br>moves you.</strong><span class="preview-pill">Explore EXA TV <b>→</b></span></div>
+            <div class="preview-orbit orbit-one"></div><div class="preview-orbit orbit-two"></div><div class="preview-play">▶</div>
           </div>
+          <div class="preview-section-title"><span>Explore categories</span><small>VIEW ALL</small></div>
+          <div class="preview-categories"><span class="category-tile tile-sport">SPORTS</span><span class="category-tile tile-live">LIVE TV</span><span class="category-tile tile-movie">MOVIES</span></div>
+          <div class="preview-bottom"><span>⌂ Home</span><span>◉ Live</span><span>▣ Library</span><span>♡ My List</span></div>
+        </div>
+        <div class="floating-note note-top"><span class="note-icon">✦</span><span><b>One experience</b><small>Across your screens</small></span></div>
+        <div class="floating-note note-bottom"><span class="note-icon note-red">▶</span><span><b>Ready when you are</b><small>Open the web player</small></span></div>
+      </div>
+    </section>
 
-          <!-- Floating Feature Chips -->
-          <div class="float-chip chip-top">
-            <span class="chip-svg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </span>
-            <div>
-              <small>Stream Engine</small>
-              <strong>Low Latency ON</strong>
-            </div>
-          </div>
+    <section class="trust-strip"><div class="shell trust-inner"><span>ONE ENTERTAINMENT DESTINATION</span><div><b>01</b> Live TV</div><div><b>02</b> Sports</div><div><b>03</b> Movies &amp; series</div><div><b>04</b> More to explore</div></div></section>
 
-          <div class="float-chip chip-bottom">
-            <span class="chip-svg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-            </span>
-            <div>
-              <small>Failover Ready</small>
-              <strong>Main + Backup 1 &amp; 2</strong>
-            </div>
+    <section class="section shell" id="features">
+      <div class="section-heading"><div><span class="section-kicker">THE EXA EXPERIENCE</span><h2>Made for the way<br>you love to watch.</h2></div><p>Explore a clean, straightforward entertainment experience with useful features and flexible ways to watch.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-featured"><div class="feature-icon">▤</div><span class="card-index">01 / PLAYER</span><h3>Flexible viewing</h3><p>Enjoy content on supported mobile devices, tablets, Android TV and the web.</p><div class="feature-visual visual-devices"><span class="device-phone"></span><span class="device-tablet"></span><span class="device-tv"></span></div></article>
+        <article class="feature-card"><div class="feature-icon">◉</div><span class="card-index">02 / DISCOVERY</span><h3>Explore categories</h3><p>Browse entertainment by the kind of content you want to watch.</p><div class="mini-tags"><span>Live</span><span>Sports</span><span>Movies</span></div></article>
+        <article class="feature-card"><div class="feature-icon">⌁</div><span class="card-index">03 / EXPERIENCE</span><h3>Simple navigation</h3><p>A focused interface that keeps the important sections easy to find.</p><div class="feature-lines"><i></i><i></i><i></i></div></article>
+        <article class="feature-card"><div class="feature-icon">◐</div><span class="card-index">04 / LANGUAGE</span><h3>English &amp; বাংলা</h3><p>Language options are part of the EXA TV experience.</p><div class="language-preview"><b>EN</b><span></span><b>বাং</b></div></article>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="library">
+      <div class="shell">
+        <div class="section-heading"><div><span class="section-kicker">FIND YOUR NEXT WATCH</span><h2>Something for<br>every mood.</h2></div><p>Choose a category to see examples of the content areas available in the EXA TV experience.</p></div>
+        <div class="explore-panel">
+          <div class="category-tabs" role="tablist" aria-label="Content categories">
+            <button class="category-tab active" type="button" role="tab" aria-selected="true" data-category="sports">Sports &amp; Live</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="bangla">Bangla</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="movies">Movies</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="kids">Kids &amp; Docs</button>
           </div>
+          <div class="category-content">
+            <div class="category-panel active" id="category-sports" role="tabpanel"><div class="category-intro"><span class="category-number">01</span><div><h3>Live action, all around.</h3><p>Explore sports and live entertainment categories.</p></div></div><div class="tag-list"><span>T Sports</span><span>Star Sports</span><span>Sony Sports</span><span>Willow Sports</span><span>A Sports</span><span>PTV Sports</span><span>beIN Sports</span><span>Fox Sports</span><span>Eurosport</span><span>Live matches</span></div></div>
+            <div class="category-panel" id="category-bangla" role="tabpanel"><div class="category-intro"><span class="category-number">02</span><div><h3>Stories close to home.</h3><p>Explore Bangla and regional entertainment.</p></div></div><div class="tag-list"><span>Somoy TV</span><span>Jamuna TV</span><span>Independent TV</span><span>Maasranga TV</span><span>Deepto TV</span><span>Gazi TV</span><span>Channel 24</span><span>Star Jalsha</span><span>Zee Bangla</span><span>Sony Aath</span></div></div>
+            <div class="category-panel" id="category-movies" role="tabpanel"><div class="category-intro"><span class="category-number">03</span><div><h3>Movie night starts here.</h3><p>Browse movie and animation collections.</p></div></div><div class="tag-list"><span>Bangla Cinema</span><span>Hindi Movies</span><span>Hindi Dubbed</span><span>Animation</span><span>Fantasy &amp; Sci-Fi</span><span>Horror</span><span>Anime</span></div></div>
+            <div class="category-panel" id="category-kids" role="tabpanel"><div class="category-intro"><span class="category-number">04</span><div><h3>Curiosity has no age.</h3><p>Discover kids and documentary categories.</p></div></div><div class="tag-list"><span>Cartoon Network</span><span>Duronto TV</span><span>Doraemon</span><span>Motu Patlu</span><span>Sony Yay</span><span>Discovery</span><span>Nat Geo</span><span>Animal Planet</span><span>History TV</span></div></div>
+          </div>
+          <p class="content-note">Availability of individual channels and titles may vary.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MARQUEE TICKER ==================== -->
-    <div class="marquee-section" aria-label="Featured Categories">
-      <div class="marquee-track">
-        <span><i class="tick-dot"></i> T Sports &amp; Willow HD</span>
-        <span><i class="tick-dot"></i> Star Sports &amp; beIN Sports</span>
-        <span><i class="tick-dot"></i> Bangla Live TV (29+)</span>
-        <span><i class="tick-dot"></i> Hindi &amp; Dubbed Cinema</span>
-        <span><i class="tick-dot"></i> Discovery &amp; Nat Geo</span>
-        <span><i class="tick-dot"></i> Kids Zone &amp; Animation</span>
-        <span><i class="tick-dot"></i> Kolkata Entertainment</span>
-        <span><i class="tick-dot"></i> Live Match Schedules</span>
-        <!-- Duplicate Set -->
-        <span><i class="tick-dot"></i> T Sports &amp; Willow HD</span>
-        <span><i class="tick-dot"></i> Star Sports &amp; beIN Sports</span>
-        <span><i class="tick-dot"></i> Bangla Live TV (29+)</span>
-        <span><i class="tick-dot"></i> Hindi &amp; Dubbed Cinema</span>
-        <span><i class="tick-dot"></i> Discovery &amp; Nat Geo</span>
-        <span><i class="tick-dot"></i> Kids Zone &amp; Animation</span>
-        <span><i class="tick-dot"></i> Kolkata Entertainment</span>
-        <span><i class="tick-dot"></i> Live Match Schedules</span>
+    <section class="section shell" id="screenshots">
+      <div class="section-heading"><div><span class="section-kicker">TAKE A CLOSER LOOK</span><h2>A preview of<br>the interface.</h2></div><p>View the EXA TV app screens. Tap or click an image to open the larger preview.</p></div>
+      <div class="screenshots-grid">
+        <button class="screenshot-card screenshot-main" type="button" data-shot="assets/ss1.png" data-caption="EXA TV — Home screen"><img src="assets/ss1.png" alt="EXA TV home screen" loading="lazy"><span class="shot-caption"><b>01</b> Home experience <i>↗</i></span></button>
+        <button class="screenshot-card" type="button" data-shot="assets/ss2.png" data-caption="EXA TV — Live channels"><img src="assets/ss2.png" alt="EXA TV live channels" loading="lazy"><span class="shot-caption"><b>02</b> Live channels <i>↗</i></span></button>
+        <button class="screenshot-card" type="button" data-shot="assets/ss3.png" data-caption="EXA TV — Player interface"><img src="assets/ss3.png" alt="EXA TV player interface" loading="lazy"><span class="shot-caption"><b>03</b> Player interface <i>↗</i></span></button>
+        <button class="screenshot-card" type="button" data-shot="assets/ss4.png" data-caption="EXA TV — Movies and series"><img src="assets/ss4.png" alt="EXA TV movies and series" loading="lazy"><span class="shot-caption"><b>04</b> Movies &amp; series <i>↗</i></span></button>
       </div>
-    </div>
-
-    <!-- ==================== BENTO FEATURES SECTION ==================== -->
-    <section id="features" class="section container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Engineered For Performance</span>
-        <h2>Next-Gen Player Architecture</h2>
-        <p>Every module inside EXA TV is built to prevent buffering and deliver effortless control across mobile and TV screens.</p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card bento-large spotlight-card" data-reveal>
-          <div class="bento-tag">Zero Downtime</div>
-          <div class="bento-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-              <line x1="6" y1="6" x2="6.01" y2="6"></line>
-              <line x1="6" y1="18" x2="6.01" y2="18"></line>
-            </svg>
-          </div>
-          <h3>Multi-Server Failover (Main + Backup 1 &amp; 2)</h3>
-          <p>When a live broadcast hits peak stadium traffic, switch instantly between Main Stream, Backup 1, and Backup 2 inside the player without leaving your stream.</p>
-          <div class="server-pills">
-            <span class="active">Main Stream</span>
-            <span>Backup 1</span>
-            <span>Backup 2</span>
-          </div>
-        </article>
-
-        <article class="bento-card spotlight-card" data-reveal data-delay="80">
-          <div class="bento-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-          </div>
-          <h3>Low Latency Live Sports</h3>
-          <p>Hardware-accelerated Low Latency mode keeps cricket, football, and live events synced in real time.</p>
-        </article>
-
-        <article class="bento-card spotlight-card" data-reveal data-delay="120">
-          <div class="bento-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <rect x="12" y="9" width="8" height="6" rx="1"></rect>
-            </svg>
-          </div>
-          <h3>Picture-in-Picture (PiP)</h3>
-          <p>Keep your match or news channel floating in a resizable mini-window while chatting or browsing other apps.</p>
-        </article>
-
-        <article class="bento-card spotlight-card" data-reveal data-delay="160">
-          <div class="bento-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </div>
-          <h3>Sleep Timer &amp; Speed Control</h3>
-          <p>Schedule auto-stop in minutes before bedtime and control playback speed smoothly from 0.5x up to 2x.</p>
-        </article>
-
-        <article class="bento-card bento-wide spotlight-card" data-reveal data-delay="200">
-          <div class="bento-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </div>
-          <h3>Bilingual Interface &amp; Smart Watchlist</h3>
-          <p>Toggle effortlessly between <strong>English</strong> and <strong>বাংলা</strong> UI. Pin favorites to <em>My List</em>, explore <em>Top 10</em> trending titles, and track upcoming <em>Live Matches</em> automatically.</p>
-        </article>
-      </div>
+      <p class="asset-hint">App screenshots will appear here once the images are added to the <code>assets</code> folder.</p>
     </section>
 
-    <!-- ==================== INTERACTIVE CONTENT TABS ==================== -->
-    <section id="content" class="section container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Content Universe</span>
-        <h2>All Categories Under One Roof</h2>
-      </div>
-
-      <div class="tabs-wrapper" data-reveal>
-        <div class="tab-buttons" role="tablist">
-          <button class="tab-btn active" role="tab" data-tab="sports">Sports &amp; Live</button>
-          <button class="tab-btn" role="tab" data-tab="bangla">Bangla &amp; Kolkata</button>
-          <button class="tab-btn" role="tab" data-tab="movies">Movies &amp; Animation</button>
-          <button class="tab-btn" role="tab" data-tab="kids">Kids &amp; Documentary</button>
-        </div>
-
-        <div class="tab-contents">
-          <div class="tab-panel active" id="tab-sports">
-            <div class="channel-chips">
-              <span>T Sports</span><span>Star Sports 1 &amp; 2</span><span>Sony Sports Ten 1-5</span>
-              <span>Willow Sports</span><span>A Sports HD</span><span>PTV Sports</span>
-              <span>beIN Sports 1-3</span><span>Fox Sports 1 &amp; 2</span><span>Euro Sport</span>
-              <span>Live Match Schedules</span>
-            </div>
-          </div>
-          <div class="tab-panel" id="tab-bangla">
-            <div class="channel-chips">
-              <span>Somoy TV</span><span>Jamuna TV</span><span>Independent TV</span>
-              <span>Masranga TV</span><span>Deepto TV</span><span>Gazi TV</span>
-              <span>Channel 24</span><span>Star Jalsha</span><span>Zee Bangla</span>
-              <span>Sony Aath</span><span>Colors Bangla</span><span>Jalsha Movies</span>
-            </div>
-          </div>
-          <div class="tab-panel" id="tab-movies">
-            <div class="channel-chips">
-              <span>Bangla Cinema</span><span>Hindi Blockbusters</span><span>Hindi Dubbed</span>
-              <span>Animation Movies</span><span>Fantasy &amp; Sci-Fi</span><span>Horror Collection</span>
-              <span>Demon Slayer</span><span>Zootopia 2</span><span>Avatar Series</span>
-            </div>
-          </div>
-          <div class="tab-panel" id="tab-kids">
-            <div class="channel-chips">
-              <span>Cartoon Network HD+</span><span>Duronto TV</span><span>Doraemon</span>
-              <span>Motu Patlu</span><span>Sony Yay</span><span>Discovery Channel</span>
-              <span>Nat Geo</span><span>Animal Planet</span><span>History TV18</span>
-            </div>
-          </div>
+    <section class="install-section" id="install">
+      <div class="shell install-shell">
+        <div class="install-copy"><span class="section-kicker">GET STARTED</span><h2>Choose your<br><span class="gradient-text">screen.</span></h2><p>Pick your device below to see the installation steps. You can also open the web version directly.</p><a class="button button-primary" href="assets/EXA-TV-v4.4.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg> Download Android APK</a><a class="install-web-link" href="https://exatv.vercel.app/" target="_blank" rel="noopener">Prefer browser? Open EXA TV Web ↗</a></div>
+        <div class="install-card">
+          <div class="install-card-head"><div><span class="section-kicker">INSTALLATION GUIDE</span><h3>How to install</h3></div><span class="guide-mark">EXA / GUIDE</span></div>
+          <div class="device-tabs" role="tablist" aria-label="Choose your device"><button class="device-tab active" type="button" role="tab" aria-selected="true" data-device="phone">Phone</button><button class="device-tab" type="button" role="tab" aria-selected="false" data-device="tv">Android TV / Tab</button><button class="device-tab" type="button" role="tab" aria-selected="false" data-device="web">Web</button></div>
+          <div class="device-guide active" id="guide-phone" role="tabpanel"><div class="guide-step"><b>01</b><p>Tap <strong>Download Android APK</strong> to download the installer.</p></div><div class="guide-step"><b>02</b><p>Open the downloaded APK. If prompted, allow your browser or file manager to install unknown apps.</p></div><div class="guide-step"><b>03</b><p>Complete installation, open EXA TV and start exploring.</p></div></div>
+          <div class="device-guide" id="guide-tv" role="tabpanel"><div class="guide-step"><b>01</b><p>Open the browser on your Android TV or tablet and visit this website.</p></div><div class="guide-step"><b>02</b><p>Download the Android APK. If your device supports APK installation, open the downloaded file.</p></div><div class="guide-step"><b>03</b><p>Follow the on-screen installation instructions. Device compatibility may vary.</p></div></div>
+          <div class="device-guide" id="guide-web" role="tabpanel"><div class="guide-step"><b>01</b><p>Open the EXA TV web player using the button below.</p></div><div class="guide-step"><b>02</b><p>Use a modern browser and a stable internet connection.</p></div><div class="guide-step"><b>03</b><p>Bookmark the page for quicker access next time.</p></div><a class="button button-secondary guide-web-button" href="https://exatv.vercel.app/" target="_blank" rel="noopener">Launch web player ↗</a></div>
+          <div class="install-card-foot"><span class="secure-dot"></span> Use the official EXA TV links shown on this page.</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROMO VIDEO SECTION ==================== -->
-    <section id="promo" class="section container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Product Walkthrough</span>
-        <h2>See EXA TV in Action</h2>
-        <p>Experience the ultra-responsive interface, instant channel switching, and built-in adaptive player.</p>
-      </div>
-
-      <div class="video-theater" data-reveal>
-        <div class="video-frame">
-          <!-- আপনার YouTube প্রোমো ভিডিওর ID দিয়ে 'aqz-KE-bpKQ' পরিবর্তন করুন -->
-          <iframe
-            src="https://www.youtube.com/embed/aqz-KE-bpKQ"
-            title="EXA TV Promo Video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-
-          <!-- সরাসরি assets/promo.mp4 চালাতে চাইলে উপরের iframe বাদ দিয়ে নিচের অংশটি আন-কমেন্ট করুন:
-          <video controls playsinline preload="metadata" poster="assets/hero-preview.png">
-            <source src="assets/promo.mp4" type="video/mp4" />
-          </video>
-          -->
-        </div>
+    <section class="section shell" id="faq">
+      <div class="section-heading"><div><span class="section-kicker">NEED A HAND?</span><h2>Frequently asked<br>questions.</h2></div><p>Quick answers to help you get started with EXA TV.</p></div>
+      <div class="faq-list">
+        <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Which devices can I use?</span><b>+</b></button><div class="faq-answer"><p>EXA TV provides an Android APK and a web version. Supported features and compatibility depend on your device and browser.</p></div></article>
+        <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Can I use EXA TV without installing the app?</span><b>+</b></button><div class="faq-answer"><p>Yes. Open the <a href="https://exatv.vercel.app/" target="_blank" rel="noopener">EXA TV web player</a> in a supported browser.</p></div></article>
+        <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How do I install the Android APK?</span><b>+</b></button><div class="faq-answer"><p>Download the APK, open it from your device and follow the installation prompts. You may need to allow installs from the app you used to download it.</p></div></article>
+        <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Why are some screenshots not showing?</span><b>+</b></button><div class="faq-answer"><p>The gallery loads images from the repository's assets folder. The screenshots will appear after the corresponding image files are uploaded.</p></div></article>
       </div>
     </section>
-
-    <!-- ==================== SCREENSHOTS GALLERY ==================== -->
-    <section id="screenshots" class="section container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Interface Tour</span>
-        <h2>App Screenshots</h2>
-        <p>Swipe on mobile or click any screenshot to open full-screen preview.</p>
-      </div>
-
-      <div class="ss-grid">
-        <figure class="ss-card" data-reveal data-index="0">
-          <div class="ss-img-wrap">
-            <img src="assets/ss1.png" alt="EXA TV Home Dashboard" loading="lazy" onerror="handleImgFallback(this, 'Screenshot 1 - assets/ss1.png')" />
-            <span class="ss-zoom" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </span>
-          </div>
-          <figcaption>Home &amp; Trending Movies</figcaption>
-        </figure>
-
-        <figure class="ss-card" data-reveal data-delay="70" data-index="1">
-          <div class="ss-img-wrap">
-            <img src="assets/ss2.png" alt="EXA TV Live Channels" loading="lazy" onerror="handleImgFallback(this, 'Screenshot 2 - assets/ss2.png')" />
-            <span class="ss-zoom" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </span>
-          </div>
-          <figcaption>Live TV &amp; Sports Categories</figcaption>
-        </figure>
-
-        <figure class="ss-card" data-reveal data-delay="140" data-index="2">
-          <div class="ss-img-wrap">
-            <img src="assets/ss3.png" alt="EXA TV Smart Player" loading="lazy" onerror="handleImgFallback(this, 'Screenshot 3 - assets/ss3.png')" />
-            <span class="ss-zoom" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </span>
-          </div>
-          <figcaption>Multi-Server HD Player &amp; PiP</figcaption>
-        </figure>
-
-        <figure class="ss-card" data-reveal data-delay="210" data-index="3">
-          <div class="ss-img-wrap">
-            <img src="assets/ss4.png" alt="EXA TV Profile & Bilingual UI" loading="lazy" onerror="handleImgFallback(this, 'Screenshot 4 - assets/ss4.png')" />
-            <span class="ss-zoom" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </span>
-          </div>
-          <figcaption>My List, Live Matches &amp; Bangla UI</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ==================== DOWNLOAD & INSTALL HUB ==================== -->
-    <section id="download" class="section container">
-      <div class="download-box" data-reveal>
-        <div class="download-left">
-          <span class="eyebrow">Official Release</span>
-          <h2>Install EXA TV v4.4.0</h2>
-          <p>Compatible with Android Smartphones, Tablets, Android TV Boxes, and any Web Browser.</p>
-
-          <div class="download-actions">
-            <!-- আপনার আসল APK ডাউনলোড লিংক এখানে দিন -->
-            <a href="assets/EXA-TV-v4.4.0.apk" download class="btn-primary">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a3 3 0 003 3h10a3 3 0 003-3v-2m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              Download APK (v4.4.0)
-            </a>
-
-            <a href="https://exatv.vercel.app/" target="_blank" rel="noopener" class="btn-glass">
-              <span>Launch Web Version</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </div>
-
-            <button id="copyCodeBtn" class="btn-copy">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <div class="download-right">
-          <div class="install-tabs" role="tablist">
-            <button class="install-tab active" role="tab" data-guide="mobile">Android Phone</button>
-            <button class="install-tab" role="tab" data-guide="tv">Android TV / Tab</button>
-          </div>
-
-          <div class="install-guide active" id="guide-mobile">
-            <div class="step"><span>01</span><p>Tap <strong>Download APK</strong> above to save the installer file to your phone.</p></div>
-            <div class="step"><span>02</span><p>Open the downloaded APK and allow <strong>Install from Unknown Sources</strong>.</p></div>
-            <div class="step"><span>03</span><p>Launch <strong>EXA TV</strong>, select your favorite channel, and start watching.</p></div>
-          </div>
-
-          <div class="install-guide" id="guide-tv">
-            <div class="step"><span>01</span><p>Download the <strong>EXA TV APK</strong> using your Android TV or tablet browser.</p></div>
-            <div class="step"><span>02</span><p>Open the downloaded APK and allow <strong>Install unknown apps</strong> if prompted.</p></div>
-            <div class="step"><span>03</span><p>Finish the installation, launch <strong>EXA TV</strong>, and start watching.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FAQ SECTION ==================== -->
-    <section id="faq" class="section container faq-section">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Support Center</span>
-        <h2>Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-list" data-reveal>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>What should I do if a live channel doesn't play?</span>
-            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-          <div class="faq-a">
-            <p>Wait a few seconds for the stream handshake, or switch to <strong>Backup 1</strong> or <strong>Backup 2</strong> server options directly inside the player toolbar.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Can I stream EXA TV without installing the APK?</span>
-            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-          <div class="faq-a">
-            <p>Yes. You can stream directly from Chrome, Safari, or any modern browser via <a href="https://exatv.vercel.app/" target="_blank" rel="noopener">exatv.vercel.app</a>.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Does EXA TV support Bangla language and local channels?</span>
-            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-          <div class="faq-a">
-            <p>Yes, EXA TV includes a full bilingual interface (English &amp; বাংলা) alongside 29+ Bangladeshi channels and top Kolkata entertainment channels.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="final-cta"><div class="shell final-cta-inner"><div><span class="section-kicker">READY WHEN YOU ARE</span><h2>Make room for<br>more entertainment.</h2></div><div class="final-cta-actions"><a class="button button-primary" href="#install">Get EXA TV <span>↓</span></a><a class="button button-secondary" href="https://exatv.vercel.app/" target="_blank" rel="noopener">Open web app ↗</a></div></div></section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="brand">
-          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
-          <span class="brand-text">EXA <span>TV</span></span>
-        </div>
-        <p>Entertainment Without Limits &bull; Version 4.4.0<br />Developer: Exa Tv team &bull; Powered by Exa Tv Digital</p>
-      </div>
+  <footer class="footer"><div class="shell footer-main"><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg></span><span>EXA<span class="brand-light">TV</span></span></a><p>Entertainment, on your terms.</p><div class="footer-links"><a href="#features">Features</a><a href="#screenshots">Preview</a><a href="#install">Install</a><a href="https://exatv.vercel.app/" target="_blank" rel="noopener">Web app ↗</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> EXA TV. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
 
-      <div class="footer-links">
-        <h4>Connect &amp; Support</h4>
-        <a href="https://t.me/mahaditv1" target="_blank" rel="noopener">Telegram: t.me/mahaditv1</a>
-        <a href="mailto:exatvofficial@gmail.com">Email: exatvofficial@gmail.com</a>
-        <a href="https://exatv.vercel.app/" target="_blank" rel="noopener">Official Web App</a>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>DMCA &amp; Fair Use: EXA TV respects copyright laws. Contact support for any content removal inquiries. User data is encrypted.</p>
-      <p>&copy; 2026 Exa TV. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Mobile Sticky Bottom Quick-Action Bar -->
-  <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <a href="#download" class="sticky-apk">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a3 3 0 003 3h10a3 3 0 003-3v-2m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-      </svg>
-      Install APK
-    </a>
-    <a href="https://exatv.vercel.app/" target="_blank" rel="noopener" class="sticky-web">Web App</a>
-  </div>
-
-  <!-- ==================== SCREENSHOT LIGHTBOX MODAL ==================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
-    <button class="lb-close" id="lbClose" aria-label="Close Preview">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Screenshot">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <div class="lb-content">
-      <img id="lbImg" src="" alt="Full Screenshot Preview" />
-      <p id="lbCaption"></p>
-    </div>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next Screenshot">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
-
-  <script src="app.js"></script>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">✕</button><button class="lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button><figure><img id="lightboxImage" alt="EXA TV screenshot preview"><figcaption id="lightboxCaption"></figcaption></figure><button class="lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>
