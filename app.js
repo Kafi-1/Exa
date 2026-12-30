@@ -2,6 +2,29 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  // Progressive reveal animations: content stays visible if motion APIs are unavailable.
+  document.documentElement.classList.add("js");
+  const revealTargets = $(".hero-copy, .hero-art, .section-heading, .feature-card, .explore-panel, .screenshot-card, .install-copy, .install-card, .faq-item, .final-cta-inner");
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal");
+    if (element.classList.contains("feature-card") || element.classList.contains("screenshot-card") || element.classList.contains("faq-item")) {
+      element.classList.add("reveal-delay-" + ((index % 3) + 1));
+    }
+  });
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach(element => revealObserver.observe(element));
+  } else {
+    revealTargets.forEach(element => element.classList.add("is-visible"));
+  }
+
   const header = $("#siteHeader");
   const progress = $("#scrollProgress");
   const menu = $("#mobileMenu");
