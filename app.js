@@ -1,229 +1,157 @@
 (() => {
-  'use strict';
-
-  // 1. Scroll Progress Bar & Sticky Elements
-  const scrollProgress = document.getElementById('scrollProgress');
-  const navbarWrap = document.getElementById('navbarWrap');
-  const mobileStickyBar = document.getElementById('mobileStickyBar');
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-    if (scrollProgress) scrollProgress.style.width = `${progress}%`;
-    if (navbarWrap) navbarWrap.classList.toggle('scrolled', scrollTop > 24);
-    if (mobileStickyBar) mobileStickyBar.classList.toggle('visible', scrollTop > 420);
-  }, { passive: true });
-
-  // 2. Fullscreen Mobile Drawer
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const drawerClose = document.getElementById('drawerClose');
-
-  function toggleDrawer(open) {
-    mobileDrawer.classList.toggle('open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    hamburgerBtn.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('no-scroll', open);
-  }
-
-  hamburgerBtn?.addEventListener('click', () => toggleDrawer(true));
-  drawerClose?.addEventListener('click', () => toggleDrawer(false));
-  document.querySelectorAll('.drawer-links a, .drawer-actions a').forEach(link => {
-    link.addEventListener('click', () => toggleDrawer(false));
-  });
-
-  // 3. Staggered Scroll Reveal Animation
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const delay = entry.target.dataset.delay || 0;
-        setTimeout(() => entry.target.classList.add('revealed'), Number(delay));
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
-
-  // 4. Animated Hero Number Counters
-  const counters = document.querySelectorAll('.counter');
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = Number(el.dataset.target);
-      const duration = 1100;
-      const startTime = performance.now();
-
-      function update(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(eased * target).toLocaleString();
-        if (progress < 1) requestAnimationFrame(update);
-        else el.textContent = target.toLocaleString();
-      }
-      requestAnimationFrame(update);
-      counterObserver.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(c => counterObserver.observe(c));
-
-  // 5. Bento Card Mouse-Follow Spotlight (Desktop)
-  document.querySelectorAll('.spotlight-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
-
-  // 6. Content Category Tabs
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanels = document.querySelectorAll('.tab-panel');
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabPanels.forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`tab-${btn.dataset.tab}`)?.classList.add('active');
-    });
-  });
-
-  // 7. Install Guide Tabs (Phone vs TV)
-  const installTabs = document.querySelectorAll('.install-tab');
-  const installGuides = document.querySelectorAll('.install-guide');
-
-  installTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      installTabs.forEach(t => t.classList.remove('active'));
-      installGuides.forEach(g => g.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(`guide-${tab.dataset.guide}`)?.classList.add('active');
-    });
-  });
-
-  // 8. Copy Downloader Code with Universal Fallback
-  const copyCodeBtn = document.getElementById('copyCodeBtn');
-  const downloaderCode = document.getElementById('downloaderCode');
-  const toast = document.getElementById('toast');
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const header = $("#siteHeader");
+  const progress = $("#scrollProgress");
+  const menu = $("#mobileMenu");
+  const menuToggle = $("#menuToggle");
+  const menuClose = $("#menuClose");
+  const scrim = $("#menuScrim");
+  const toast = $("#toast");
   let toastTimer;
+  let activeShot = 0;
+  const shots = $$(".screenshot-card");
 
   function showToast(message) {
-    clearTimeout(toastTimer);
+    if (!toast) return;
     toast.textContent = message;
-    toast.classList.add('show');
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
   }
 
-  copyCodeBtn?.addEventListener('click', () => {
-    const code = downloaderCode.textContent.trim();
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(code)
-        .then(() => showToast(`Downloader Code ${code} Copied`))
-        .catch(() => fallbackCopy(code));
-    } else {
-      fallbackCopy(code);
+  function setMenu(open) {
+    if (!menu || !menuToggle || !scrim) return;
+    menu.classList.toggle("open", open);
+    scrim.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    menuToggle.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+    if (open) menuClose?.focus();
+    else menuToggle.focus();
+  }
+  menuToggle?.addEventListener("click", () => setMenu(true));
+  menuClose?.addEventListener("click", () => setMenu(false));
+  scrim?.addEventListener("click", () => setMenu(false));
+  $$(".mobile-menu-links a, .mobile-menu a.button").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      if (menu?.classList.contains("open")) setMenu(false);
+      closeLightbox();
     }
   });
 
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast(`Downloader Code ${text} Copied`);
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+    header?.classList.toggle("scrolled", window.scrollY > 12);
   }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
 
-  // 9. FAQ Smooth Accordion
-  document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.parentElement;
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => {
-        i.classList.remove('open');
-        i.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+  // Accessible category tabs
+  $$(".category-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.category;
+      $$(".category-tab").forEach(tab => {
+        const selected = tab === button;
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-selected", String(selected));
       });
-      if (!isOpen) {
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
+      $$(".category-panel").forEach(panel => panel.classList.toggle("active", panel.id === "category-" + category));
+    });
+  });
+
+  // Device installation guide tabs
+  $$(".device-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      const device = button.dataset.device;
+      $$(".device-tab").forEach(tab => {
+        const selected = tab === button;
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+      });
+      $$(".device-guide").forEach(panel => panel.classList.toggle("active", panel.id === "guide-" + device));
+    });
+  });
+
+  // FAQ accordion: keep one answer open at a time
+  $$(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      const willOpen = !item.classList.contains("open");
+      $$(".faq-item").forEach(other => {
+        other.classList.remove("open");
+        $(".faq-question", other)?.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
       }
     });
   });
 
-  // 10. Lightbox Gallery with Keyboard & Mobile Touch Swipe
-  const ssCards = Array.from(document.querySelectorAll('.ss-card'));
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbCaption = document.getElementById('lbCaption');
-  let currentIdx = 0;
-  let touchStartX = 0;
-
-  function showLightbox(index) {
-    currentIdx = (index + ssCards.length) % ssCards.length;
-    const card = ssCards[currentIdx];
-    lbImg.src = card.querySelector('img').src;
-    lbCaption.textContent = card.querySelector('figcaption').textContent;
-    lightbox.classList.add('open');
-    document.body.classList.add('no-scroll');
+  const lightbox = $("#lightbox");
+  const lightboxImage = $("#lightboxImage");
+  const lightboxCaption = $("#lightboxCaption");
+  function openLightbox(index) {
+    if (!shots.length || !lightbox || !lightboxImage) return;
+    activeShot = (index + shots.length) % shots.length;
+    const card = shots[activeShot];
+    lightboxImage.src = card.dataset.shot;
+    lightboxCaption.textContent = card.dataset.caption || "";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    $("#lightboxClose")?.focus();
   }
-
   function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.classList.remove('no-scroll');
+    if (!lightbox?.classList.contains("open")) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
   }
-
-  ssCards.forEach((card, idx) => card.addEventListener('click', () => showLightbox(idx)));
-  document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
-  document.getElementById('lbPrev')?.addEventListener('click', () => showLightbox(currentIdx - 1));
-  document.getElementById('lbNext')?.addEventListener('click', () => showLightbox(currentIdx + 1));
-
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+  shots.forEach((card, index) => card.addEventListener("click", () => openLightbox(index)));
+  $("#lightboxClose")?.addEventListener("click", closeLightbox);
+  $("#lightboxPrev")?.addEventListener("click", () => openLightbox(activeShot - 1));
+  $("#lightboxNext")?.addEventListener("click", () => openLightbox(activeShot + 1));
+  lightbox?.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", event => {
+    if (!lightbox?.classList.contains("open")) return;
+    if (event.key === "ArrowLeft") openLightbox(activeShot - 1);
+    if (event.key === "ArrowRight") openLightbox(activeShot + 1);
   });
-
-  // Touch Swipe inside Lightbox
-  lightbox?.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+  let touchStart = 0;
+  lightbox?.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].screenX; }, { passive: true });
+  lightbox?.addEventListener("touchend", event => {
+    const delta = event.changedTouches[0].screenX - touchStart;
+    if (Math.abs(delta) > 50) openLightbox(activeShot + (delta < 0 ? 1 : -1));
   }, { passive: true });
 
-  lightbox?.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 45) {
-      showLightbox(diff > 0 ? currentIdx - 1 : currentIdx + 1);
-    }
-  }, { passive: true });
+  // Use graceful placeholders until screenshot assets are uploaded.
+  shots.forEach(card => {
+    const img = $("img", card);
+    if (!img) return;
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      card.classList.add("missing-asset");
+      const placeholder = document.createElement("span");
+      placeholder.className = "screenshot-placeholder";
+      placeholder.textContent = "EXA TV  /  SCREENSHOT";
+      card.prepend(placeholder);
+    }, { once: true });
+  });
+  $("#year").textContent = new Date().getFullYear();
 
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showLightbox(currentIdx - 1);
-    if (e.key === 'ArrowRight') showLightbox(currentIdx + 1);
+  // The APK path is kept as the release destination; if the file is not uploaded yet, show a useful message.
+  $$('a[href="assets/EXA-TV-v4.4.0.apk"]').forEach(link => {
+    link.addEventListener("click", event => {
+      // Browser will still attempt the download; GitHub Pages returns 404 until the APK is uploaded.
+      if (link.dataset.releaseReady !== "true") {
+        event.preventDefault();
+        showToast("APK file is not uploaded to assets yet.");
+      }
+    });
   });
 })();
-
-// 11. Clean SVG Placeholder Fallback (Emoji-Free)
-function handleImgFallback(img, label) {
-  img.onerror = null;
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#14141d"/>
-          <stop offset="100%" stop-color="#2b1119"/>
-        </linearGradient>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#g)"/>
-      <text x="50%" y="46%" fill="#ff7b00" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">EXA TV</text>
-      <text x="50%" y="56%" fill="#9ca3af" font-family="sans-serif" font-size="16" text-anchor="middle">${label}</text>
-    </svg>`;
-  img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-}
