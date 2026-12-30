@@ -8,9 +8,9 @@
 .promo-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#111720}
 .promo-video-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.62),transparent 32%,rgba(5,7,12,.08) 48%,rgba(5,7,12,.82))}
 .promo-video-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 22px}
-.promo-video-bottom{position:absolute;left:25px;right:25px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start}
-.promo-video-label{color:#ffad9e;font-size:.58rem;font-weight:800;letter-spacing:.16em}
-.promo-video-bottom strong{margin-top:8px;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.05;letter-spacing:-.055em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.promo-video-sound{position:absolute;right:18px;bottom:20px;padding:7px 9px;border:1px solid rgba(255,255,255,.18);border-radius:7px;background:rgba(5,7,12,.38);color:#fff;font-size:.5rem;font-weight:800;letter-spacing:.1em;backdrop-filter:blur(8px)}
-@media(max-width:430px){.promo-video-card{border-radius:19px;aspect-ratio:16/10}.promo-video-top{padding:14px}.promo-video-bottom{left:17px;bottom:17px}.promo-video-sound{right:12px;bottom:12px;font-size:.45rem}}
+.promo-video-bottom{position:absolute;left:25px;right:25px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.promo-video-label{color:#ffad9e;font-size:.58rem;font-weight:800;letter-spacing:.16em;line-height:1.4}
+.promo-video-bottom strong{display:block;max-width:72%;margin-top:8px;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.05;letter-spacing:-.055em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.promo-video-sound{position:absolute;right:18px;bottom:20px;z-index:3;padding:7px 9px;border:1px solid rgba(255,255,255,.18);border-radius:7px;background:rgba(5,7,12,.55);color:#fff;font-size:.5rem;font-weight:800;letter-spacing:.1em;white-space:nowrap;backdrop-filter:blur(8px)}
+@media(max-width:430px){.promo-video-card{border-radius:19px;aspect-ratio:16/10}.promo-video-top{padding:14px}.promo-video-bottom{left:17px;right:17px;bottom:17px}.promo-video-bottom strong{max-width:68%;font-size:clamp(1.25rem,6vw,1.65rem)}.promo-video-sound{right:12px;bottom:12px;font-size:.45rem;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){.promo-video{animation:none}}
